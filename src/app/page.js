@@ -1,69 +1,84 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import React from "react";
+import { Home, Map, ClipboardEdit, QrCode } from "lucide-react";
+import { TenantProvider, useTenant } from "@/context/TenantContext";
+import AuthGateScreen from "@/components/AuthGateScreen";
+import Menu1Beranda from "@/components/Menu1Beranda";
+import Menu2Layout from "@/components/Menu2Layout";
+import Menu3Order from "@/components/Menu3Order";
+import Menu4Ticketing from "@/components/Menu4Ticketing";
 
-export default function Home() {
+function MainAppContent() {
+  const { userSession, activeTab, setActiveTab, isRegulasiAgreed } = useTenant();
+
+  if (!userSession) {
+    return (
+      <div className="app-shell auth-mode">
+        <AuthGateScreen />
+      </div>
+    );
+  }
+
+  const handleNavClick = (tabName) => {
+    if ((tabName === "menu2" || tabName === "menu3") && !isRegulasiAgreed) {
+      alert("Harap baca dan centang persetujuan regulasi di Menu Beranda terlebih dahulu.");
+      setActiveTab("menu1");
+      return;
+    }
+    setActiveTab(tabName);
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="app-shell">
+      {activeTab === "menu1" && <Menu1Beranda />}
+      {activeTab === "menu2" && <Menu2Layout />}
+      {activeTab === "menu3" && <Menu3Order />}
+      {activeTab === "menu4" && <Menu4Ticketing />}
+
+      <nav className="bottom-nav">
+        <button
+          type="button"
+          className={`nav-item ${activeTab === "menu1" ? "active" : ""}`}
+          onClick={() => handleNavClick("menu1")}
+        >
+          <Home size={20} />
+          <span>Beranda</span>
+        </button>
+
+        <button
+          type="button"
+          className={`nav-item ${activeTab === "menu2" ? "active" : ""}`}
+          onClick={() => handleNavClick("menu2")}
+        >
+          <span>Layout</span>
+        </button>
+
+        <button
+          type="button"
+          className={`nav-item ${activeTab === "menu3" ? "active" : ""}`}
+          onClick={() => handleNavClick("menu3")}
+        >
+          <ClipboardEdit size={20} />
+          <span>Order</span>
+        </button>
+
+        <button
+          type="button"
+          className={`nav-item ${activeTab === "menu4" ? "active" : ""}`}
+          onClick={() => handleNavClick("menu4")}
+        >
+          <QrCode size={20} />
+          <span>Tiket</span>
+        </button>
+      </nav>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <TenantProvider>
+      <MainAppContent />
+    </TenantProvider>
   );
 }
