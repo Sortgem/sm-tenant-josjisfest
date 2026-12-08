@@ -2445,231 +2445,230 @@ body {
     color: var(--text-dark);
     line-height: 1.42;
   }
-  /* =========================================================
-   MENU 2: PERBAIKAN SENTUHAN MOBILE SVG & GRID KAVLING HP
+/* =========================================================
+   MENU 2: DENAH SVG, DROPDOWN REAL-TIME & 7 KARTU FASILITAS
    ========================================================= */
-.layout-map-card {
-  margin-top: 14px;
-  background: #ffffff;
-  border-radius: 22px;
-  padding: 14px;
-  border: 1.5px solid #e9d5ff;
-  box-shadow: 0 10px 24px rgba(88, 28, 135, 0.08);
-}
-
-.legend-status-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.legend-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-dark);
-  background: #faf5ff;
-  padding: 4px 9px;
-  border-radius: 999px;
-}
-
-.legend-pill i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.zoom-controls-mini {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.zoom-controls-mini button {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  border: 1px solid #e9d5ff;
-  background: #faf5ff;
-  color: #6d28d9;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.svg-scroll-viewport {
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  border-radius: 14px;
-  border: 1.5px solid #f3e8ff;
-  background: #fdfbff;
-  padding: 8px;
-  -webkit-overflow-scrolling: touch;
-}
-
-.svg-interactive-stage {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.svg-interactive-stage svg {
-  display: block;
-  touch-action: manipulation;
-}
-
-.quick-booth-picker {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1.5px dashed #f3e8ff;
-}
-
-.quick-picker-header {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--text-dark);
-  margin-bottom: 8px;
-}
-
-.booth-touch-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-}
-
-.booth-touch-btn {
-  height: 36px;
-  border-radius: 10px;
-  border: 2px solid transparent;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #ffffff;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.1s ease;
-}
-
-.booth-touch-btn:active {
-  transform: scale(0.94);
-}
-
-.booth-tersedia {
-  background: #ef4444;
-}
-
-.booth-dp {
-  background: #2563eb;
-}
-
-.booth-lunas {
-  background: #18181b;
-  opacity: 0.85;
-}
-
-.booth-touch-btn.selected {
-  border-color: #fde047;
-  box-shadow: 0 0 0 2.5px #7e22ce;
-  transform: scale(1.04);
-}
-
-.selected-booth-banner {
-  margin-top: 12px;
-  background: linear-gradient(135deg, #6d28d9, #db2777);
-  color: #ffffff;
-  border-radius: 16px;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.btn-proceed-order {
-  background: #fde047;
-  color: #3b0764;
-  border: none;
-  border-radius: 999px;
-  padding: 9px 14px;
-  font-size: 12px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  touch-action: manipulation;
-  flex-shrink: 0;
-}
-
-.section-heading-sm {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--text-dark);
-  margin-bottom: 8px;
-}
-
-.facility-cards-row {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  scrollbar-width: none;
-}
-
-.facility-cards-row::-webkit-scrollbar {
-  display: none;
-}
-
-.facility-rect-card {
-  min-width: 124px;
-  max-width: 124px;
-  background: #ffffff;
-  border: 1.5px solid #e9d5ff;
-  border-radius: 16px;
-  padding: 10px;
-  flex-shrink: 0;
-}
-
-.facility-icon-circle {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: #faf5ff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 7px;
-}
-
-.facility-card-title {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--text-dark);
-  line-height: 1.25;
-}
-
-.facility-card-desc {
-  font-size: 10px;
-  color: var(--text-muted);
-  margin-top: 3px;
-  line-height: 1.3;
-}
-
-.sponsor-warning-card {
-  margin-top: 12px;
-  background: #fef2f2;
-  border: 1.5px solid #fecaca;
-  border-radius: 16px;
-  padding: 12px 14px;
-}
+   .layout-map-card {
+    margin-top: 14px;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 14px;
+    border: 1.5px solid #e9d5ff;
+    box-shadow: 0 10px 24px rgba(88, 28, 135, 0.08);
+  }
+  
+  .legend-status-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  
+  .legend-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-dark);
+    background: #faf5ff;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  
+  .legend-pill i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  
+  .zoom-controls-mini {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .zoom-controls-mini button {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid #e9d5ff;
+    background: #faf5ff;
+    color: #6d28d9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  
+  .svg-scroll-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 16px;
+    border: 1.5px solid #f3e8ff;
+    background: #fdfbff;
+    padding: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .svg-interactive-stage {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .svg-loading-box {
+    padding: 36px 12px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  
+  /* Menu Dropdown Pilih Kavling */
+  .kavling-dropdown-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1.5px dashed #f3e8ff;
+  }
+  
+  .dropdown-kavling-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  
+  .dropdown-select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .kavling-realtime-select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 12px 38px 12px 15px;
+    border-radius: 14px;
+    border: 1.8px solid #d8b4fe;
+    background: #faf5ff;
+    font-size: 13px;
+    font-weight: 800;
+    color: #3b0764;
+    outline: none;
+    cursor: pointer;
+  }
+  
+  .kavling-realtime-select:focus {
+    border-color: #db2777;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.16);
+  }
+  
+  .dropdown-chevron-icon {
+    position: absolute;
+    right: 13px;
+    pointer-events: none;
+  }
+  
+  .selected-booth-banner {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #6d28d9, #db2777);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  
+  .btn-proceed-order {
+    background: #fde047;
+    color: #3b0764;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  
+  /* 7 Kartu Persegi Panjang Fasilitas Berjejer */
+  .section-heading-sm {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 9px;
+  }
+  
+  .facility-cards-row {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  
+  .facility-cards-row::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .facility-rect-card {
+    width: 146px;
+    min-width: 146px;
+    background: #ffffff;
+    border: 1.5px solid #e9d5ff;
+    border-radius: 18px;
+    padding: 12px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 6px 16px rgba(88, 28, 135, 0.05);
+    flex-shrink: 0;
+  }
+  
+  .facility-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #faf5ff, #fdf2f8);
+    border: 1px solid #f3e8ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  
+  .facility-card-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.25;
+  }
+  
+  .facility-card-desc {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  
+  .sponsor-warning-card {
+    margin-top: 12px;
+    background: #fef2f2;
+    border: 1.5px solid #fecaca;
+    border-radius: 16px;
+    padding: 12px 14px;
+  }

@@ -11,74 +11,100 @@ import {
   ZoomIn,
   ZoomOut,
   RotateCcw,
-  Hand
+  ChevronDown
 } from "lucide-react";
 import { useTenant } from "@/context/TenantContext";
 
 const FACILITY_ITEMS = [
-  { id: "tenda", label: "Tenda Kerucut 3x3m", desc: "Rangka besi & terpal putih bersih" },
-  { id: "meja", label: "1 Meja Display", desc: "Ukuran standar operasional stan" },
-  { id: "kursi", label: "2 Kursi Tenant", desc: "Kursi lipat/plastik untuk kru" },
-  { id: "lampu", label: "Lampu LED 20W", desc: "Penerangan malam area stan" },
-  { id: "listrik", label: "Stopkontak Listrik", desc: "Daya standar peralatan ringan" },
-  { id: "banner", label: "Fascia Name Banner", desc: "Papan nama brand di atas tenda" },
-  { id: "tiket", label: "Gratis 2 Tiket Kru", desc: "Akses masuk area tenant H-1 & H-Day" }
+  { id: "tenda", label: "Tenda Kerucut 3×3m", desc: "Rangka besi & terpal putih" },
+  { id: "meja", label: "1 Meja Display", desc: "Meja operasional tenant" },
+  { id: "kursi", label: "2 Kursi Tenant", desc: "Kursi untuk kru stan" },
+  { id: "lampu", label: "Lampu LED 20W", desc: "Penerangan area tenda" },
+  { id: "listrik", label: "Stopkontak Listrik", desc: "Daya standar peralatan" },
+  { id: "banner", label: "Fascia Name Banner", desc: "Papan nama brand stan" },
+  { id: "tiket", label: "Gratis 2 Tiket Kru", desc: "Akses H-1 & hari acara" }
 ];
 
 function FacilityVectorIcon({ id }) {
   switch (id) {
     case "tenda":
       return (
-        <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
-          <path d="M18 4L5 15H31L18 4Z" fill="#ec4899" />
-          <path d="M8 15V30H28V15" stroke="#6d28d9" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M14 30V21H22V30" stroke="#db2777" strokeWidth="2.2" />
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <path d="M20 5L5 17H35L20 5Z" fill="#ec4899" />
+          <path d="M9 17V33H31V17" stroke="#6d28d9" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M15 33V23H25V33" stroke="#db2777" strokeWidth="2.2" />
         </svg>
       );
     case "meja":
       return (
-        <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
-          <rect x="4" y="12" width="28" height="4.5" rx="2" fill="#7e22ce" />
-          <path d="M8 16.5V28M28 16.5V28" stroke="#ec4899" strokeWidth="2.6" strokeLinecap="round" />
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <rect x="5" y="13" width="30" height="5" rx="2.5" fill="#7e22ce" />
+          <path d="M10 18V31M30 18V31" stroke="#ec4899" strokeWidth="2.8" strokeLinecap="round" />
         </svg>
       );
     case "kursi":
       return (
-        <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
-          <path d="M11 8V20H24" stroke="#6d28d9" strokeWidth="2.6" strokeLinecap="round" />
-          <path d="M11 20V29M24 20V29" stroke="#ec4899" strokeWidth="2.6" strokeLinecap="round" />
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <path d="M12 9V22H27" stroke="#6d28d9" strokeWidth="2.8" strokeLinecap="round" />
+          <path d="M12 22V32M27 22V32" stroke="#ec4899" strokeWidth="2.8" strokeLinecap="round" />
         </svg>
       );
     case "lampu":
       return (
-        <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
-          <circle cx="18" cy="15" r="7" fill="#fde047" stroke="#db2777" strokeWidth="2.2" />
-          <rect x="14.5" y="23" width="7" height="5" rx="1.5" fill="#6d28d9" />
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <circle cx="20" cy="17" r="8" fill="#fde047" stroke="#db2777" strokeWidth="2.4" />
+          <rect x="16" y="26" width="8" height="6" rx="2" fill="#6d28d9" />
         </svg>
       );
     case "listrik":
       return (
-        <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
-          <rect x="7" y="7" width="22" height="22" rx="6" fill="#f3e8ff" stroke="#7e22ce" strokeWidth="2.2" />
-          <circle cx="14" cy="18" r="2" fill="#db2777" />
-          <circle cx="22" cy="18" r="2" fill="#db2777" />
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <rect x="8" y="8" width="24" height="24" rx="7" fill="#f3e8ff" stroke="#7e22ce" strokeWidth="2.4" />
+          <circle cx="16" cy="20" r="2.2" fill="#db2777" />
+          <circle cx="24" cy="20" r="2.2" fill="#db2777" />
         </svg>
       );
     case "banner":
       return (
-        <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
-          <rect x="4" y="10" width="28" height="11" rx="3" fill="#db2777" />
-          <path d="M9 21V29M27 21V29" stroke="#6d28d9" strokeWidth="2.4" strokeLinecap="round" />
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <rect x="5" y="11" width="30" height="12" rx="3" fill="#db2777" />
+          <path d="M10 23V32M30 23V32" stroke="#6d28d9" strokeWidth="2.6" strokeLinecap="round" />
         </svg>
       );
     default:
       return (
-        <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
-          <rect x="5" y="10" width="26" height="16" rx="4" fill="#6d28d9" />
-          <circle cx="18" cy="18" r="3.5" fill="#fde047" />
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <rect x="6" y="11" width="28" height="18" rx="4.5" fill="#6d28d9" />
+          <circle cx="20" cy="20" r="4" fill="#fde047" />
         </svg>
       );
   }
+}
+
+// Denah SVG Cadangan Otomatis apabila file /assets/layout-tenant-josjisfest.svg belum terbaca
+function buildFallbackVenueSvg() {
+  const boxes = [];
+  for (let i = 0; i < 30; i++) {
+    const code = `A${i + 1}`;
+    const col = i % 6;
+    const row = Math.floor(i / 6);
+    const x = 24 + col * 92;
+    const y = 96 + row * 62;
+    boxes.push(`
+      <g id="${code}" style="cursor:pointer;">
+        <rect x="${x}" y="${y}" width="80" height="48" rx="10" fill="#ef4444" stroke="#b91c1c" stroke-width="2" />
+        <text x="${x + 40}" y="${y + 29}" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold">${code}</text>
+      </g>
+    `);
+  }
+  return `
+    <svg viewBox="0 0 588 424" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="580" height="416" rx="18" fill="#faf5ff" stroke="#e9d5ff" stroke-width="2"/>
+      <rect x="114" y="20" width="360" height="48" rx="12" fill="#4c1d95"/>
+      <text x="294" y="49" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-size="15" font-weight="bold">MAIN STAGE JOSJISFEST 2026</text>
+      ${boxes.join("")}
+    </svg>
+  `;
 }
 
 export default function Menu2Layout() {
@@ -98,7 +124,7 @@ export default function Menu2Layout() {
   const [svgMarkup, setSvgMarkup] = useState("");
   const [zoomScale, setZoomScale] = useState(1);
   const svgWrapperRef = useRef(null);
-  const pointerDownInfo = useRef({ x: 0, y: 0, time: 0 });
+  const pointerStart = useRef({ x: 0, y: 0 });
 
   const logoSrc = assetMap["logo-josjisfest"];
   const stageSrc = assetMap["stage-josjisfest"];
@@ -114,7 +140,6 @@ export default function Menu2Layout() {
         brand: "",
         fillHex: "#ef4444", // Merah = Tersedia
         strokeHex: "#b91c1c",
-        textHex: "#ffffff",
         isAvailable: true
       };
     }
@@ -141,7 +166,6 @@ export default function Menu2Layout() {
             brand: item.nama_brand || "",
             fillHex: "#18181b", // Hitam = Lunas
             strokeHex: "#09090b",
-            textHex: "#ffffff",
             isAvailable: false
           };
         } else if (
@@ -156,7 +180,6 @@ export default function Menu2Layout() {
             brand: item.nama_brand || "",
             fillHex: "#2563eb", // Biru = DP 50%
             strokeHex: "#1d4ed8",
-            textHex: "#ffffff",
             isAvailable: false
           };
         }
@@ -171,25 +194,57 @@ export default function Menu2Layout() {
     [boothStatusMap]
   );
 
-  // 2. Muat File SVG Denah dari API Lokal
+  // 2. Muat File SVG dari Jalur Publik Vercel (/assets/layout-tenant-josjisfest.svg)
   useEffect(() => {
     let active = true;
-    fetch("/api/layout-svg")
-      .then((res) => (res.ok ? res.text() : ""))
-      .then((text) => {
-        if (active && text && text.includes("<svg")) {
-          setSvgMarkup(text);
+
+    async function loadVenueSvg() {
+      const candidates = [
+        "/assets/layout-tenant-josjisfest.svg",
+        assetMap["layout-tenant-josjisfest"],
+        "/api/layout-svg"
+      ].filter(Boolean);
+
+      for (const url of candidates) {
+        try {
+          if (typeof url === "string" && url.startsWith("data:image/svg+xml")) {
+            const decoded = decodeURIComponent(url.split(",")[1] || "");
+            if (active && decoded.includes("<svg")) {
+              setSvgMarkup(decoded);
+              return;
+            }
+          }
+          const res = await fetch(url);
+          if (res.ok) {
+            const text = await res.text();
+            if (active && text && text.includes("<svg")) {
+              setSvgMarkup(text);
+              return;
+            }
+          }
+        } catch {
+          // Coba sumber berikutnya
         }
-      })
-      .catch(() => {});
+      }
+
+      if (active) {
+        setSvgMarkup(buildFallbackVenueSvg());
+      }
+    }
+
+    loadVenueSvg();
     return () => {
       active = false;
     };
-  }, []);
+  }, [assetMap]);
 
-  // Handler Pemilihan Kavling Terpusat (Dipakai oleh SVG maupun Tombol Grid HP)
-  const handleSelectBooth = useCallback(
+  // Handler Pilihan Kavling Terpusat (Sinkron antara Dropdown & SVG)
+  const handleChooseKavling = useCallback(
     (code) => {
+      if (!code) {
+        setSelectedKavling("");
+        return;
+      }
       const info = boothStatusMap[code];
       if (!info) return;
       if (!info.isAvailable) {
@@ -205,7 +260,7 @@ export default function Menu2Layout() {
     [boothStatusMap, setSelectedKavling]
   );
 
-  // 3. Warnai Kotak SVG & Pasang Event Sentuh HP Langsung pada Setiap Kavling A1-A30
+  // 3. Sinkronisasi Real-Time Warna & Sorotan Kavling Terpilih pada Gambar SVG
   useEffect(() => {
     const container = svgWrapperRef.current;
     if (!container || !svgMarkup) return;
@@ -215,14 +270,17 @@ export default function Menu2Layout() {
 
     svgEl.style.width = "100%";
     svgEl.style.height = "auto";
+    svgEl.style.display = "block";
     svgEl.style.touchAction = "manipulation";
 
-    // Matikan pointer-events pada semua teks & tspan di dalam SVG agar ketukan jari tidak terblokir label
+    // Agar ketukan jari tidak terhalang teks label A1-A30
     svgEl.querySelectorAll("text, tspan").forEach((txt) => {
       txt.style.pointerEvents = "none";
       txt.style.userSelect = "none";
     });
 
+    const allShapes = Array.from(svgEl.querySelectorAll("rect, path, polygon"));
+    const allTexts = Array.from(svgEl.querySelectorAll("text"));
     const cleanups = [];
 
     for (let i = 1; i <= 30; i++) {
@@ -230,26 +288,58 @@ export default function Menu2Layout() {
       const info = boothStatusMap[code];
       const isSelected = selectedKavling === code;
 
-      // Cari elemen berdasarkan ID (A1, booth-A1, kavling-A1) atau teks label di dalamnya
+      // Cari elemen grup/bentuk berdasarkan ID atau teks label A1-A30
       let targetEl =
         svgEl.querySelector(`#${code}`) ||
-        svgEl.querySelector(`#booth-${code}`) ||
+        svgEl.querySelector(`#${code.toLowerCase()}`) ||
         svgEl.querySelector(`#kavling-${code}`) ||
+        svgEl.querySelector(`#booth-${code}`) ||
         svgEl.querySelector(`[data-kavling="${code}"]`);
 
       if (!targetEl) {
-        const texts = Array.from(svgEl.querySelectorAll("text"));
-        const matchedText = texts.find(
+        const matchedText = allTexts.find(
           (t) => t.textContent && t.textContent.trim().toUpperCase() === code
         );
-        if (matchedText && matchedText.parentElement) {
-          targetEl = matchedText.parentElement;
+
+        if (matchedText) {
+          const parentG = matchedText.closest("g");
+          const textsInParent = parentG ? parentG.querySelectorAll("text").length : 0;
+          const shapesInParent = parentG
+            ? parentG.querySelectorAll("rect, path, polygon")
+            : [];
+
+          if (parentG && textsInParent === 1 && shapesInParent.length > 0) {
+            targetEl = parentG;
+          } else {
+            // Pencocokan koordinat BBox untuk file SVG hasil ekspor Figma yang terpisah layernya
+            try {
+              const tBox = matchedText.getBBox();
+              const cx = tBox.x + tBox.width / 2;
+              const cy = tBox.y + tBox.height / 2;
+              targetEl = allShapes.find((sh) => {
+                try {
+                  const sBox = sh.getBBox();
+                  return (
+                    sBox.width < 250 &&
+                    sBox.height < 250 &&
+                    cx >= sBox.x &&
+                    cx <= sBox.x + sBox.width &&
+                    cy >= sBox.y &&
+                    cy <= sBox.y + sBox.height
+                  );
+                } catch {
+                  return false;
+                }
+              });
+            } catch {
+              // Abaikan jika BBox tidak tersedia
+            }
+          }
         }
       }
 
       if (!targetEl) continue;
 
-      // Terapkan warna status (Merah / Biru / Hitam) & sorotan emas jika sedang dipilih
       const shapes =
         targetEl.tagName.toLowerCase() === "g"
           ? Array.from(targetEl.querySelectorAll("rect, path, polygon"))
@@ -258,54 +348,51 @@ export default function Menu2Layout() {
       shapes.forEach((shape) => {
         shape.style.fill = info.fillHex;
         shape.style.stroke = isSelected ? "#fde047" : info.strokeHex;
-        shape.style.strokeWidth = isSelected ? "4px" : "1.5px";
+        shape.style.strokeWidth = isSelected ? "4.5px" : "1.8px";
+        shape.style.filter = isSelected
+          ? "drop-shadow(0px 0px 8px rgba(250, 204, 21, 0.95))"
+          : "none";
+        shape.style.transition = "all 0.2s ease";
         shape.style.cursor = info.isAvailable ? "pointer" : "not-allowed";
         shape.style.pointerEvents = "all";
-        shape.style.touchAction = "manipulation";
       });
 
       targetEl.style.cursor = info.isAvailable ? "pointer" : "not-allowed";
       targetEl.style.pointerEvents = "all";
-      targetEl.style.touchAction = "manipulation";
 
-      // Deteksi sentuhan mobile (pointerdown -> pointerup dengan toleransi geser jari)
       const onPointerDown = (ev) => {
-        pointerDownInfo.current = {
-          x: ev.clientX,
-          y: ev.clientY,
-          time: Date.now()
-        };
+        pointerStart.current = { x: ev.clientX, y: ev.clientY };
       };
 
       const onPointerUp = (ev) => {
-        const dx = Math.abs(ev.clientX - pointerDownInfo.current.x);
-        const dy = Math.abs(ev.clientY - pointerDownInfo.current.y);
+        const dx = Math.abs(ev.clientX - pointerStart.current.x);
+        const dy = Math.abs(ev.clientY - pointerStart.current.y);
         if (dx < 14 && dy < 14) {
           ev.stopPropagation();
-          handleSelectBooth(code);
+          handleChooseKavling(code);
         }
       };
 
-      const onClickFallback = (ev) => {
+      const onClick = (ev) => {
         ev.stopPropagation();
-        handleSelectBooth(code);
+        handleChooseKavling(code);
       };
 
       targetEl.addEventListener("pointerdown", onPointerDown);
       targetEl.addEventListener("pointerup", onPointerUp);
-      targetEl.addEventListener("click", onClickFallback);
+      targetEl.addEventListener("click", onClick);
 
       cleanups.push(() => {
         targetEl.removeEventListener("pointerdown", onPointerDown);
         targetEl.removeEventListener("pointerup", onPointerUp);
-        targetEl.removeEventListener("click", onClickFallback);
+        targetEl.removeEventListener("click", onClick);
       });
     }
 
     return () => {
       cleanups.forEach((fn) => fn());
     };
-  }, [svgMarkup, boothStatusMap, selectedKavling, handleSelectBooth]);
+  }, [svgMarkup, boothStatusMap, selectedKavling, handleChooseKavling]);
 
   const activeBoothDetail = selectedKavling ? boothStatusMap[selectedKavling] : null;
 
@@ -332,7 +419,7 @@ export default function Menu2Layout() {
                 <MapPin size={12} color="#fde047" />
                 <span>{userSession ? userSession.name : "Denah Venue"}</span>
               </div>
-              <div className="venue-meta-title">Pilih Kavling Tenant</div>
+              <div className="venue-meta-title">Layout &amp; Fasilitas Tenant</div>
             </div>
           </div>
 
@@ -348,7 +435,7 @@ export default function Menu2Layout() {
       </header>
 
       <main className="content-body">
-        {/* 2. MINI HERO + INDIKATOR KUOTA */}
+        {/* 2. MINI HERO CARD */}
         <section className="hero-promo-card" style={{ marginTop: "-56px", padding: "14px 16px" }}>
           <div className="hero-text-area">
             <div className="hero-tenant-kicker">DENAH VENUE 30 STAN</div>
@@ -359,7 +446,7 @@ export default function Menu2Layout() {
               <span className="grad-2026">2026</span>
             </h1>
             <p className="hero-sub-promoter" style={{ fontSize: "10.5px", marginTop: "2px" }}>
-              KETUK KAVLING PADA DENAH ATAU TOMBOL NOMOR DI BAWAH
+              PILIH KAVLING VIA DENAH SVG ATAU DROPDOWN
             </p>
           </div>
 
@@ -368,7 +455,7 @@ export default function Menu2Layout() {
           </span>
         </section>
 
-        {/* 3. DENAH SVG INTERAKTIF + KONTROL ZOOM */}
+        {/* 3. KARTU DENAH SVG INTERAKTIF + DROPDOWN REAL-TIME */}
         <section className="layout-map-card">
           <div className="legend-status-bar">
             <span className="legend-pill">
@@ -406,6 +493,7 @@ export default function Menu2Layout() {
             </div>
           </div>
 
+          {/* Area Gambar SVG */}
           <div className="svg-scroll-viewport">
             {svgMarkup ? (
               <div
@@ -422,47 +510,44 @@ export default function Menu2Layout() {
             )}
           </div>
 
-          {/* PANEL PILIH CEPAT RAMAH SENTUHAN HP (A1 - A30) */}
-          <div className="quick-booth-picker">
-            <div className="quick-picker-header">
-              <Hand size={14} color="#db2777" />
-              <span>Pilih Cepat Nomor Kavling (Tap Langsung):</span>
-            </div>
-
-            <div className="booth-touch-grid">
-              {Array.from({ length: 30 }, (_, idx) => {
-                const code = `A${idx + 1}`;
-                const booth = boothStatusMap[code];
-                const isSelected = selectedKavling === code;
-                const stateClass =
-                  booth.status === "Lunas"
-                    ? "booth-lunas"
-                    : booth.status === "DP 50%"
-                    ? "booth-dp"
-                    : "booth-tersedia";
-
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    className={`booth-touch-btn ${stateClass} ${isSelected ? "selected" : ""}`}
-                    onClick={() => handleSelectBooth(code)}
-                  >
-                    {code}
-                  </button>
-                );
-              })}
+          {/* MENU DROPDOWN PILIH KAVLING (TERSINKRON REAL-TIME DENGAN SVG) */}
+          <div className="kavling-dropdown-box">
+            <label htmlFor="select-kavling-dropdown" className="dropdown-kavling-label">
+              Pilih Nomor Kavling (Tersinkron Real-Time dengan Denah):
+            </label>
+            <div className="dropdown-select-wrapper">
+              <select
+                id="select-kavling-dropdown"
+                className="kavling-realtime-select"
+                value={selectedKavling || ""}
+                onChange={(e) => handleChooseKavling(e.target.value)}
+              >
+                <option value="">-- Pilih Nomor Kavling (A1 – A30) --</option>
+                {Array.from({ length: 30 }, (_, idx) => {
+                  const code = `A${idx + 1}`;
+                  const info = boothStatusMap[code];
+                  return (
+                    <option key={code} value={code} disabled={!info.isAvailable}>
+                      {code} —{" "}
+                      {info.isAvailable
+                        ? "Tersedia (Merah • Rp 1.000.000)"
+                        : `${info.status}${info.brand ? ` (${info.brand})` : ""}`}
+                    </option>
+                  );
+                })}
+              </select>
+              <ChevronDown size={18} color="#6d28d9" className="dropdown-chevron-icon" />
             </div>
           </div>
 
-          {/* KARTU KAVLING TERPILIH & TOMBOL LANJUT ORDER */}
+          {/* KARTU KAVLING TERPILIH */}
           {activeBoothDetail && activeBoothDetail.isAvailable && (
             <div className="selected-booth-banner">
               <div>
-                <div style={{ fontSize: "11px", fontWeight: 700, color: "#fce7f3" }}>
-                  KAVLING DIPILIH
+                <div style={{ fontSize: "10.5px", fontWeight: 700, color: "#fce7f3" }}>
+                  KAVLING TERPILIH DI DENAH
                 </div>
-                <div style={{ fontSize: "17px", fontWeight: 900 }}>
+                <div style={{ fontSize: "16.5px", fontWeight: 900 }}>
                   Stan {activeBoothDetail.code} • Rp 1.000.000
                 </div>
               </div>
@@ -472,16 +557,16 @@ export default function Menu2Layout() {
                 className="btn-proceed-order"
                 onClick={() => setActiveTab("menu3")}
               >
-                <span>Pesan Stan</span>
+                <span>Lanjut Order</span>
                 <ArrowRight size={16} />
               </button>
             </div>
           )}
         </section>
 
-        {/* 4. KATALOG 7 FASILITAS TENANT (VEKTOR BERSIH) */}
+        {/* 4. KATALOG 7 FASILITAS TENANT (7 KARTU PERSEGI PANJANG BERJEJER GAYA AWAL) */}
         <section style={{ marginTop: "16px" }}>
-          <h2 className="section-heading-sm">Fasilitas Termasuk dalam Sewa Stan</h2>
+          <h2 className="section-heading-sm">Fasilitas Tenant (Termasuk dalam Sewa)</h2>
           <div className="facility-cards-row">
             {FACILITY_ITEMS.map((item) => (
               <div key={item.id} className="facility-rect-card">
@@ -519,7 +604,7 @@ export default function Menu2Layout() {
           className="btn-primary-festival"
           onClick={() => {
             if (!selectedKavling) {
-              alert("Silakan ketuk salah satu nomor kavling berwarna Merah terlebih dahulu.");
+              alert("Silakan pilih nomor kavling melalui denah SVG atau menu Dropdown terlebih dahulu.");
               return;
             }
             setActiveTab("menu3");
@@ -529,7 +614,7 @@ export default function Menu2Layout() {
           <span>
             {selectedKavling
               ? `Lanjut Formulir Order (Kavling ${selectedKavling})`
-              : "Pilih Kavling Merah untuk Lanjut"}
+              : "Pilih Kavling untuk Lanjut Order"}
           </span>
         </button>
       </main>
